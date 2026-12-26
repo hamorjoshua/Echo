@@ -258,7 +258,7 @@
   color: inherit;
 }
 
-/* Two tokens share a track. The caster and the mirror stay fixed. */
+/* The mage and mirror flank the two directions of the cast. */
 .battle {
   --piece: clamp(64px, 19vw, 89px);
   --token: 50px;
@@ -301,44 +301,100 @@
   align-self: center;
   justify-self: center;
 }
+.battle.arena {
+  --arc: 68px;
+  --inset: 11px;
+  --name: clamp(15px, 4vw, 18px);
+  grid-template-columns: 24% minmax(0, 1fr) 36%;
+  align-items: stretch;
+  padding: 3px 5px;
+}
+.arena .ally,
+.mirror {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: var(--inset);
+}
+.arena .ally .piece {
+  width: 100%;
+  flex-grow: 1;
+}
+.mirror {
+  container-type: inline-size;
+  background: url('./art/looking-glass.svg') center / 100% 100% no-repeat;
+  padding-block: calc(var(--inset) + 10px) calc(var(--inset) + 7px);
+  text-shadow: 0 1px 3px #0a041e;
+}
+.mirror .vitals {
+  margin-inline: 11%;
+  font-size: min(12px, 9cqw);
+  line-height: 1;
+  position: relative;
+  white-space: nowrap;
+}
+.mirror .vitals strong {
+  font-size: min(26px, 18cqw);
+}
+.mirror .vitals::before {
+  content: '';
+  position: absolute;
+  inset: -3px 3% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ecc6ff99, transparent);
+}
+.mirror .vitals .cap {
+  letter-spacing: 0.01em;
+  font-size: min(10px, 8.5cqw);
+}
+.mirror .health {
+  margin-block: 4px;
+}
 .circuit {
   position: relative;
-  display: grid;
+  align-self: center;
   text-align: center;
-  margin-top: 4px;
+  margin-block: var(--inset);
 }
 .flight {
-  width: 100%;
-  height: calc(60px + var(--token) / 2);
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--arc) + var(--token) / 2);
+  overflow: visible;
   pointer-events: none;
 }
 .outbound {
-  padding-top: 12px;
+  padding-top: 19px;
   font-size: 13px;
-  height: 55px;
+  height: var(--arc);
 }
 .outbound .cap {
   display: block;
 }
-.echoes {
+.inspect,
+.inspect:enabled:hover {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.inspect {
   background: transparent;
   padding: 0;
   box-shadow: none;
   border: 0;
   color: var(--ink);
+  text-shadow: 0 1px 4px #100832;
+}
+.inspect:enabled:hover,
+.inspect:focus-visible {
+  filter: drop-shadow(0 0 5px #d8b0ff);
 }
 .token {
   display: grid;
   place-items: center;
   width: var(--token);
   height: var(--token);
-  margin: auto auto 6px;
+  margin: auto;
+}
+.circuit .token {
   background: radial-gradient(circle, #482e6a, #140d35);
   border: 2px solid var(--violet);
   border-radius: 50%;
@@ -350,10 +406,11 @@
   width: 92%;
 }
 .moon {
-  font:
-    26px/1 Georgia,
-    serif;
-  color: #e0d3ff;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset calc(var(--token) * 0.16) 0 #ecd9ff;
+  transform: translateX(10%) rotate(-24deg);
 }
 .returning .cap,
 .beyond .cap {
@@ -362,20 +419,33 @@
   margin: 9px auto 2px;
   letter-spacing: 0.04em;
 }
-.returning b,
-.beyond b {
+.returning b {
   display: block;
-  font: 400 clamp(13px, 3.55vw, 17px)/1.2 var(--type);
-  overflow-wrap: anywhere;
+  font: 400 var(--name)/1.2 var(--type);
+}
+.mirror .inspect {
+  flex-grow: 1;
+  margin: 0 10% 8px;
+  mix-blend-mode: screen;
+}
+.mirror .sprite {
+  width: 100%;
+}
+.mirror .returning .cap {
+  color: #f2d3ff;
+  margin: 1px auto;
+}
+.returning b.long {
+  font-size: clamp(11px, 3.2vw, 14px);
+  letter-spacing: -0.035em;
 }
 .beyond {
-  align-self: start;
-  color: var(--muted);
-  background: var(--card);
-  border-radius: 30px;
-  width: var(--token);
-  height: var(--token);
-  margin: auto;
+  margin-block: auto;
+}
+.beyond i {
+  display: block;
+  font: var(--token)/1 var(--type);
+  color: #fff7cc;
 }
 .forecast > b {
   white-space: nowrap;
@@ -526,12 +596,17 @@
   .battle strong {
     font-size: 20px;
   }
-  .outbound {
-    height: 47px;
-    font-size: 12px;
+  .mirror .vitals strong {
+    font-size: min(20px, 17cqw);
   }
-  .flight {
-    height: 68px;
+  .battle.arena {
+    --arc: 50px;
+    --inset: 7px;
+    --name: 14px;
+  }
+  .outbound {
+    padding-top: 13px;
+    font-size: 12px;
   }
   .returning .cap {
     margin-block: 6px 0;
@@ -612,8 +687,7 @@
   .hand {
     gap: 8px 5px;
   }
-  .spell strong.long,
-  .returning b {
+  .spell strong.long {
     font-size: 12px;
   }
   .spell strong {
@@ -639,31 +713,35 @@
   .battle .health {
     margin-block: 1px;
   }
-  .circuit {
-    margin-top: 0;
-  }
-  .flight {
-    height: 57px;
+  .battle.arena {
+    --arc: 42px;
+    --inset: 4px;
+    --name: 13px;
+    padding-block: 1px;
   }
   .outbound {
-    height: 38px;
-    padding-top: 7px;
+    padding-top: 9px;
   }
-  .token {
-    margin-bottom: 4px;
+  .mirror .inspect {
+    margin-bottom: 5px;
   }
-
+  .mirror .health {
+    margin-block: 2px;
+  }
+}
+@media (max-height: 695px) and (max-width: 799px) {
   .sigil {
     margin-block: 1px 4px;
-    width: 30px;
+    width: 34px;
   }
   .sigil .sprite {
-    width: 28px;
+    width: 30px;
   }
   .spell small {
     margin-block: 2px;
     line-height: 1.11;
     letter-spacing: -0.01em;
+    text-wrap: wrap;
   }
   .charge {
     line-height: 1.1;
@@ -683,7 +761,7 @@
   }
   .live .spell {
     padding-block: 4px 5px;
-    min-height: 122px;
+    min-height: clamp(122px, 50dvh - 192px, 148px);
   }
   .live .hand {
     gap: 7px 5px;
@@ -705,6 +783,17 @@
   }
   .spell small {
     line-height: 1.08;
+    margin-block: 1px;
+  }
+  .live .spell {
+    padding: 3px 5px;
+  }
+  .sigil {
+    margin-block: 0 2px;
+    width: 26px;
+  }
+  .sigil .sprite {
+    width: 24px;
   }
 }
 

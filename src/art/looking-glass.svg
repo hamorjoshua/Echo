@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 188" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="brass" x1=".15" y1="0" x2=".75" y2="1">
+      <stop stop-color="#a16b65"/><stop offset=".15" stop-color="#ffe6ac"/>
+      <stop offset=".32" stop-color="#bb7967"/><stop offset=".5" stop-color="#ffdf9d"/>
+      <stop offset=".68" stop-color="#a75d5c"/><stop offset=".9" stop-color="#f7c680"/>
+      <stop offset="1" stop-color="#935463"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".05">
+      <stop stop-color="#905179"/><stop offset=".12" stop-color="#f1ad78"/>
+      <stop offset=".5" stop-color="#fff4bf"/><stop offset=".86" stop-color="#f5b989"/>
+      <stop offset="1" stop-color="#b66864"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".28" y2="1">
+      <stop stop-color="#7764e7"/><stop offset=".28" stop-color="#433383"/>
+      <stop offset=".67" stop-color="#281c54"/><stop offset="1" stop-color="#171438"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".43" r=".57">
+      <stop stop-color="#190f45" stop-opacity=".76"/><stop offset=".6" stop-color="#48219c" stop-opacity="0"/>
+      <stop offset=".86" stop-color="#a16eff" stop-opacity=".19"/><stop offset="1" stop-color="#d6ccff" stop-opacity=".35"/>
+    </radialGradient>
+    <path id="frame" d="M70 7C35 7 8 27 8 64V151Q8 172 31 176L70 181L109 176Q132 172 132 151V64C132 27 105 7 70 7Z"/>
+    <path id="pane" d="M70 14C38 14 15 33 15 64V150Q15 166 32 169L70 174L108 169Q125 166 125 150V64C125 33 102 14 70 14Z"/>
+    <clipPath id="inside"><use href="#pane"/></clipPath>
+    <path id="shine" d="M0-10 1.6-2 8 0 1.6 2 0 10-1.6 2-8 0-1.6-2Z" fill="#fff8fa"/>
+    <g id="pillar" stroke-linejoin="round">
+      <path fill="#4c274d" stroke="url(#brass)" stroke-width="2" d="M8 86 12 100 11 152Q11 172 34 177L30 181H4L7 174Z"/>
+      <path d="M7 103V168L4 175H13L8 168M4 178H23" fill="none" stroke="#ecaf7c" stroke-width="1.5"/>
+      <path d="M8 77 15 91 8 106 1 91Z" fill="#5e3867" stroke="url(#edge)" stroke-width="2"/>
+      <path d="M8 84 11 91 8 98 5 91Z" fill="#ecbaff"/>
+      <path d="M9 55C11 31 24 27 21 16Q29 16 30 22Q36 12 53 7L43 18Q17 30 9 55Z" fill="#512856" stroke="url(#brass)" stroke-width="2"/>
+      <path d="M18 33 22 26 26 26M46 11Q39 12 35 16" fill="none" stroke="#ffedb4" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <use href="#frame" stroke="#351b49" stroke-width="9" fill="#4a285f"/>
+  <use href="#frame" stroke="url(#brass)" stroke-width="5" fill="none"/>
+  <use href="#frame" stroke="#fff3ce" stroke-width=".8" fill="none"/>
+  <path stroke="#f2ac89" stroke-dasharray="1 3.6" stroke-width="2" fill="none" d="M70 11C36 11 12 30 12 64V150Q12 169 31 172L70 177L109 172Q128 169 128 150V64C128 30 104 11 70 11Z"/>
+  <use href="#pane" fill="url(#silver)"/>
+  <g clip-path="url(#inside)">
+    <use href="#pane" fill="url(#glow)"/>
+    <path fill="#e0e6ff" opacity=".19" d="M5 47 56-4H87L5 78ZM6 83 90-1H96L6 89ZM96 68 133 31V57L115 75ZM8 119 35 92 44 106 7 143Z"/>
+    <path d="M11 93 106-2M94 73 128 39M13 143 39 117M97 177 131 143" stroke="#ffeaff" opacity=".42" stroke-width="1.6"/>
+    <path d="M16 114 125 5M15 117 125 8M94 169 133 130" stroke="#d8bfff" stroke-width=".8" opacity=".18"/>
+    <use href="#shine" x="34" y="47"/><use href="#shine" transform="translate(106 59) scale(.75)"/>
+    <use href="#shine" transform="translate(100 34) scale(.38)"/>
+    <use href="#shine" transform="translate(25 68) scale(.34)"/>
+    <use href="#shine" transform="translate(117 110) scale(.38)"/>
+  </g>
+  <use href="#pane" stroke="#efc3ff" stroke-width="1.2" fill="none"/>
+  <use href="#pillar"/><use href="#pillar" transform="translate(140 0) scale(-1 1)"/>
+  <g stroke="url(#edge)" stroke-width="2" stroke-linejoin="round">
+    <path d="M45 9 52 3 62 7 70 1 78 7 88 3 95 9 82 8 70 17 58 8Z" fill="#74436d"/>
+    <path d="M70 1 78 11 70 22 62 11Z" fill="#c379fa"/>
+    <path d="M70 172 77 179 70 187 63 179Z" fill="#bb6efa"/>
+  </g>
+  <path d="m70 4 5 7h-9Zm0 171 4 4h-8Z" fill="#fff1ee"/>
+</svg>

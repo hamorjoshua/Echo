@@ -8,7 +8,7 @@ Defeat a mirror that casts your commands two turns later. Survive its spell and 
 
 ## Playing
 
-Follow the top arc from the mage’s hat to the mirror to see when your next spell will return. The two tokens below travel back toward the hat. The nearest one resolves first. Tap either token to inspect it. A crescent means Rest. Once a cast would return after turn ten, the arc reads **No return**.
+Follow the top arc from your hat to the mirror to see when your cast will return. **Mirror now** travels back to you along the lower arrow and resolves before you act. **Next turn** waits inside the glass. Tap either spell to inspect it. A crescent means Rest. Once a cast would return after turn ten, the top arc reads **No return**.
 
 The diamond in the corner of each spell card gives its focus cost. Each filled dot is one remaining charge.
 
