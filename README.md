@@ -8,13 +8,15 @@ Defeat a mirror that casts your commands two turns later. Survive its spell and 
 
 ## Playing
 
-Follow the top arc from your hat to the mirror to see when your cast will return. **Mirror now** travels back to you along the lower arrow and resolves before you act. **Next turn** waits inside the glass. Tap either spell to inspect it. A crescent means Rest. Once a cast would return after turn ten, the top arc reads **No return**.
+**Mirror cast I** travels from the mirror toward your staff on the upper arrow. It resolves first. The question mark under **Your cast II** marks the choice you’re making now. Tap a spell card or **Rest** to commit. Your cast resolves if you survive the mirror’s cast.
+
+Tap either numeral to check the order. Tap the returning spell or the **Next turn** spell inside the mirror to read its effect. A crescent means Rest.
 
 The diamond in the corner of each spell card gives its focus cost. Each filled dot is one remaining charge.
 
-Choose a book, then cast or rest. The mirror resolves first. Ward adds mirror guard and repeating a spell grants five more guard. The queue shows the next two returns. Transmutation shifts each HP total by at most six.
+Ward adds mirror guard and repeating a spell grants five more guard. The queue shows the next two returns. Transmutation shifts each HP total by at most six.
 
-Compare each book’s unique spells side by side and read the shared spells once. Use **Choose A** or **Choose B** to commit. Tap a queued spell to read its effect, or **Sky** to see all ten turns. **Rest** sits beside focus and costs zero. Each continuing turn recovers one focus. A ready repeat shows the five guard it gives the mirror.
+Compare each book’s unique spells side by side and read the shared spells once. Use **Choose A** or **Choose B** to commit. Tap **Sky** to see all ten turns. **Rest** sits beside focus and costs zero. Each continuing turn recovers one focus. A ready repeat shows the five guard it gives the mirror.
 
 **Last turn** opens a combat log with ward, returning spell, your action and storm in resolution order. A lethal return can prevent your spell from resolving.
 

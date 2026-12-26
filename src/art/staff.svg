@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 124">
+  <defs>
+    <linearGradient id="gold" x2="1" y2=".12">
+      <stop stop-color="#a96e53"/><stop offset=".24" stop-color="#ffe594"/>
+      <stop offset=".46" stop-color="#fff4c9"/><stop offset=".68" stop-color="#e7ab55"/>
+      <stop offset="1" stop-color="#8d4e44"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".36" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#95ffff"/>
+      <stop offset=".7" stop-color="#3bbbff"/><stop offset="1" stop-color="#504dff"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#93f7ff" stop-opacity=".82"/><stop offset=".5" stop-color="#219dff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#378eff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="prong" d="M23 51C22 40 3 39 8 15Q7 31 20 34L16 26Q24 32 26 42Z"/>
+    <path id="star" d="M0-5 1-1 4 0 1 1 0 5-1 1-4 0-1-1Z"/>
+  </defs>
+  <circle cx="26" cy="27" r="26" fill="url(#aura)"/>
+  <path d="M21 44H31L29 73 28 114 26 122 24 114 23 73Z" fill="#231c54" stroke="url(#gold)" stroke-width="1.8"/>
+  <path d="M25 49 26 110 28 51Z" fill="#6198de"/>
+  <path d="M22 48 30 52 22 56 30 60 22 64 30 68" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+  <path fill="url(#gold)" d="M22 68H30L29 72H23ZM22 108H30L26 123Z"/>
+  <g fill="url(#gold)" stroke="#ffdf90" stroke-width=".8" stroke-linejoin="round">
+    <use href="#prong"/><use href="#prong" transform="translate(52 0) scale(-1 1)"/>
+    <path d="M18 44 26 39 34 44 30 49H22Z"/>
+  </g>
+  <path d="M26 2 38 18 33 30 26 38 19 30 14 18Z" fill="url(#ice)" stroke="#abffff" stroke-width="1.4"/>
+  <path fill="#167adf" d="M14 18 22 15 26 38 19 29ZM38 18 30 15 26 38 33 29Z"/>
+  <path d="M26 3 22 15 30 15ZM14 18 22 15 26 3Z" fill="#edffff"/>
+  <path d="M26 3 30 15 38 18Z" fill="#52ddff"/>
+  <path d="M14 18 22 15H30L38 18M26 38 22 15M26 38 30 15" stroke="#e3ffff" stroke-width=".8" fill="none"/>
+  <path d="m26 40 5 5-5 6-5-6Z" fill="#78e9ff" stroke="#fff0bb" stroke-width="1.5"/>
+  <use href="#star" x="14" y="9" fill="#ffebad"/>
+  <use href="#star" x="42" y="29" fill="#fff6bf"/>
+  <use href="#star" x="19" y="21" fill="#fff"/>
+</svg>
