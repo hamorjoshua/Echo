@@ -5,6 +5,13 @@ export interface Scenario {
   books: number[][]
   sky: [number, number][]
 }
+export interface Step {
+  stage: 'ward' | 'mirror' | 'cast' | 'storm'
+  hp: number[]
+  guard: number[]
+  mute: boolean[]
+  immune: boolean[]
+}
 export interface State {
   c: Scenario
   status: 'live' | 'won' | 'lost'
@@ -19,6 +26,7 @@ export interface State {
   immune: boolean[]
   queue: [number, number]
   events?: number[]
+  steps?: Step[]
 }
 export function initial(c: Scenario): State {
   return {
@@ -71,6 +79,11 @@ export function apply(s: State, k: Action): State {
     const blocked = pierce ? 0 : Math.min(n, guard[i]!)
     guard[i] = guard[i]! - blocked
     hp[i] = Math.max(0, hp[i]! - n + blocked)
+  }
+  // Record actual boundaries, including skipped phases, without a second combat simulator.
+  const steps: Step[] = []
+  function record(stage: Step['stage']) {
+    steps.push({ stage, hp: hp.slice(), guard: guard.slice(), mute: mute.slice(), immune: immune.slice() })
   }
   shield(1, ward + (k && uses[k] === 2 ? 5 : 0))
   function cast(i: 0 | 1, x: number) {
@@ -160,9 +173,17 @@ export function apply(s: State, k: Action): State {
         throw new Error('Unknown spell')
     }
   }
+  record('ward')
   cast(1, s.queue[0])
-  if (hp[0] && hp[1]) cast(0, k)
-  if (hp[0] && hp[1]) hit(0, storm)
+  record('mirror')
+  if (hp[0] && hp[1]) {
+    cast(0, k)
+    record('cast')
+  }
+  if (hp[0] && hp[1]) {
+    hit(0, storm)
+    record('storm')
+  }
   const end = !hp[0] || !hp[1] || t === s.c.sky.length
   if (!end) focus = Math.min(5, focus + 1)
   return {
@@ -176,6 +197,7 @@ export function apply(s: State, k: Action): State {
     uses,
     ready,
     events,
+    steps,
     t: end ? t : t + 1,
     queue: [s.queue[1], k],
   }

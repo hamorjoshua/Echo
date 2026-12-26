@@ -1,10 +1,10 @@
-import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { test } from 'node:test'
 import { cases, guide, line } from './content.ts'
 import { initial, apply } from './rules.ts'
 import { sprite } from './icons.ts'
 import { spells } from './catalog.ts'
-import { board } from './board.ts'
+import { board, history, result } from './board.ts'
 
 test('reading a book is separate from choosing one and both buttons still work', () => {
   for (const c of cases) {
@@ -34,4 +34,29 @@ test('returning casts keep their names and pictures in play order', () => {
     }
     s = apply(s, k)
   }
+})
+
+test('the return, guard and storm appear in resolution order, including guard consumed', () => {
+  const c = cases[0]!
+  const actions = [0, 14, 2, 6]
+  const s = actions.reduce(apply, initial(c))
+  assert.deepEqual(
+    s.steps?.map((step) => step.stage),
+    ['ward', 'mirror', 'cast', 'storm'],
+  )
+  assert.deepEqual(
+    s.steps?.map((step) => step.guard[0]),
+    [0, 0, 4, 2],
+  )
+  const log = history(c, actions)
+  assert.match(log, /Mirror · Gamble.*HP 29 → 21.*You · Riposte.*guard 0 → 4.*Storm 2.*guard 4 → 2/s)
+  assert.match(board(s), /Rest · 0/)
+})
+test('death in a storm is distinct from a lethal echo', () => {
+  const s = apply(initial(cases[0]!), 0)
+  const storm = apply({ ...s, hp: [1, 20] }, 0)
+  assert.match(result(storm).reason, /storm/)
+  const instant = apply({ ...s, queue: [2, 0], hp: [1, 20] }, 0)
+  assert.match(result(instant).reason, /before your action/)
+  assert.equal(instant.steps?.length, 2)
 })
