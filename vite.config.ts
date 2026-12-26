@@ -4,11 +4,11 @@ import { frame } from './src/frame/plugin.ts'
 export default defineConfig({
   plugins: [
     frame({
-      name: 'The Mirror Grimoire',
+      name: 'Cross-Examination',
       shortName: 'Echo',
-      description: 'A spell-drafting duel against your own reflection.',
-      bar: '#0a0c20',
-      paper: '#0d1027',
+      description: 'Each question you ask goes straight into opposing counsel’s hand.',
+      bar: '#066964',
+      paper: '#faf9f5',
     }),
   ],
 })

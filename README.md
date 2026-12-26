@@ -1,32 +1,18 @@
-# Echo
+# Echo · Cross-Examination
 
-The Mirror Grimoire
+Each question you ask goes straight into opposing counsel’s hand.
 
-Defeat a mirror that casts your commands two turns later. Survive its spell and the storm with at least one HP before the end of turn ten. Both six-spell books in every case have winning lines.
+**Design review** · [Read the brief and six sample pieces](DESIGN.md) · [Inspect the vocabulary and first experiments](RESEARCH.md)
 
-![Echo on a phone, from the title screen to a live challenge](docs/mobile.webp)
+This branch starts a new solo phone game. Running the app shows the original installation and screen checks. There is no game engine or opponent on this branch yet.
 
-## Playing
+## What carries forward
 
-**Mirror cast I** travels from the mirror toward your staff on the upper arrow. It resolves first. The question mark under **Your cast II** marks the choice you’re making now. Tap a spell card or **Rest** to commit. Your cast resolves if you survive the mirror’s cast.
+The [phone framework](src/frame/README.md) supports installation, safe areas, offline play and updates. The original scaffold comes from [`149b1df`](https://github.com/hamorjoshua/Echo/tree/149b1df7acc4ed566113bad0af6c1e9e8e1026ef). The [previous game at the branch point](https://github.com/hamorjoshua/Echo/tree/4c69b05d96c805058f74a878ffb56b6493ab3de3) keeps its own rules, artwork, cases, tests and progress format. Give the new game a fresh storage key and leave previous saves alone.
 
-Tap either numeral to check the order. Tap the returning spell or the **Next turn** spell inside the mirror to read its effect. A crescent means Rest.
+This branch is for design review. Merging it by itself would publish the framework check in place of the live game.
 
-The diamond in the corner of each spell card gives its focus cost. Each filled dot is one remaining charge.
-
-Ward adds mirror guard and repeating a spell grants five more guard. The queue shows the next two returns. Transmutation shifts each HP total by at most six.
-
-Compare each book’s unique spells side by side and read the shared spells once. Use **Choose A** or **Choose B** to commit. Tap **Sky** to see all ten turns. **Rest** sits beside focus and costs zero. Each continuing turn recovers one focus. A ready repeat shows the five guard it gives the mirror.
-
-**Last turn** opens a combat log with ward, returning spell, your action and storm in resolution order. A lethal return can prevent your spell from resolving.
-
-Choose **Learn to play** for a worked example or **Practice** for two shorter positions with undo. **Casebook** holds 24 challenges with separate saves. Filter by **Unsolved** or **Solved** to find a case. The case button resumes your current challenge or suggests an unsolved case after a win. Committed challenge moves are final. Retrying keeps earlier wins.
-
-The game records progress under `echo:edition-v` in the current browser. If storage is blocked, progress lasts for the open tab. **Playtest record** exports up to 100 ended or restarted attempts as Edition V JSON, including any optional ratings. Guided and practice games stay out of the export. Nothing is sent to a server.
-
-On a first visit, **Learn to play** comes first. In portrait play, the turn counter shares the navigation bar. Browser Back can dismiss an open panel. For the mobile regression checks see [Phone checks](docs/phone-checks.md).
-
-## Running it
+## Running the frame
 
 Node 22.18 or newer.
 
@@ -37,21 +23,3 @@ Node 22.18 or newer.
 | `npm test` | Runs the tests |
 | `npm run build` | Checks the types and builds into `dist/` |
 | `npm run preview` | Serves that build, offline parts included |
-
-Anything merged into `main` is tested, built and published at <https://hamorjoshua.github.io/Echo/>.
-
-## Checking a build
-
-1. Serve the production build with `npm run preview` and open it on localhost. Service workers also work over HTTPS. Wait for the first installation.
-2. Start the guide, reload partway through and complete it. Try undo in practice. A practice win should leave the challenge count unchanged.
-3. Cast on turn one and watch that spell move through the queue. Its echo should resolve before your turn-three cast.
-4. Play a challenge, go offline and reload. The same position should return. Reconnect before testing an update.
-
-## Source
-
-- `src/main.ts` starts the app and handles navigation and input. `src/board.ts` draws the position, reference panels, history and results.
-- `src/rules.ts` applies checked actions to immutable positions. `src/catalog.ts` and `src/content.ts` contain the game tables and fixed scenarios.
-- `src/save.ts` checks saved command histories and stores local progress. `src/solutions.test.ts` contains spoilers and stays out of the browser bundle.
-- [The shared frame](src/frame/README.md) handles installation, offline caches, updates and safe areas.
-- `src/style.css` handles the responsive layout. `src/theme.css` styles the board. The cover painting and illustrated sheet in `src/art/` are original AI-generated artwork depicting a fractured mirror duel and twenty spell illustrations. `src/icons.ts` maps the illustrations to their positions and provides the navigation icons.
-- The install icons and launch screens in `public/` use the design in `src/art/emblem.svg`. Marcellus and DM Sans are bundled locally with their SIL Open Font Licenses in [src/fonts](src/fonts/). All game assets are available offline after the first install.
