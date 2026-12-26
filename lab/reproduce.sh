@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+# Recreates the simulator outputs. Local machine timings vary.
+node lab/run.mjs base return 22 10 10 0 -1
+node lab/run.mjs brief brief 22 10 10 0 -1
+node lab/run.mjs control21 return 21 10 10 0 -1
+node lab/run.mjs discard discard 22 10 10 0 -1
+node lab/run.mjs discard21 discard 21 10 10 0 -1
+node lab/run.mjs file file 22 10 10 0 -1
+node lab/run.mjs premium premium 22 10 10 0 -1
+node lab/run.mjs record record 22 10 10 0 -1
+node lab/run.mjs replace replace 22 10 10 0 -1
+node lab/run.mjs replace21 replace 21 10 10 0 -1
+node lab/run.mjs autopilot brief 22 41 10 3 -1
+node lab/run.mjs blind brief 22 41 10 0 -1
+node lab/run.mjs end4 brief 22 41 10 4 -1
+node lab/run.mjs end5 brief 22 41 10 5 -1
+node lab/run.mjs greedy brief 21 41 10 0 -1
+node lab/run.mjs habit brief 22 41 10 0 -1
+node lab/run.mjs random brief 10 41 10 0 -1
+node lab/run.mjs search brief 32 41 10 0 -1
+node lab/run.mjs cut-0 brief 22 41 10 0 0
+node lab/run.mjs cut-1 brief 22 41 10 0 1
+node lab/run.mjs cut-2 brief 22 41 10 0 2
+node lab/run.mjs cut-3 brief 22 41 10 0 3
+node lab/run.mjs cut-4 brief 22 41 10 0 4
+node lab/run.mjs cut-5 brief 22 41 10 0 5
+node lab/run.mjs cut-6 brief 22 41 10 0 6
+node lab/run.mjs cut-7 brief 22 41 10 0 7
+node lab/run.mjs cut-8 brief 22 41 10 0 8
+node lab/run.mjs cut-9 brief 22 41 10 0 9
+node lab/run.mjs cut-10 brief 22 41 10 0 10
+node lab/run.mjs cut-11 brief 22 41 10 0 11
+node lab/run.mjs cut-12 brief 22 41 10 0 12
+node lab/run.mjs cut-13 brief 22 41 10 0 13
+node lab/run.mjs cut-14 brief 22 41 10 0 14
+node lab/run.mjs cut-15 brief 22 41 10 0 15
+node lab/run.mjs cut-16 brief 22 41 10 0 16
+node lab/run.mjs cut-17 brief 22 41 10 0 17
+node lab/run.mjs cut-18 brief 22 41 10 0 18
+node lab/run.mjs cut-19 brief 22 41 10 0 19
+node lab/run.mjs check brief 22 76 10 0 -1
+node lab/run.mjs checkcut brief 22 76 10 0 7

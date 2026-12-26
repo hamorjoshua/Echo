@@ -1,6 +1,6 @@
 # Echo · First experiments
 
-[Read the design brief](DESIGN.md)
+[Read the initial brief](DESIGN.md) · [Current rules](RULES.md) · [Results and revision history](LAB.md)
 
 ## Vocabulary
 
@@ -59,3 +59,5 @@ Look for an endless exchange of cheap questions in spirit even though breath gua
 | Version | Change | Reason | Evidence | Next |
 | --- | --- | --- | --- | --- |
 | 0 | Propose the rule “Each question you ask goes straight into opposing counsel’s hand.” | Test whether the same piece changes value with the rival’s options. | Desk review only. No game trials yet. | Which of your own questions are you most afraid of hearing again? |
+| 1 | Implement the first deal and matched tests | Measure the cost of the defining restriction | [Baseline transcript](lab/base.txt) | Revise one rule at a time |
+| 2 | Select the phone rules | Test with unseen deals | [Results](LAB.md) and [transcript](lab/blind.txt) | Watch a human play without coaching |

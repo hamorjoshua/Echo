@@ -1,5 +1,7 @@
 # Echo · Cross-Examination
 
+> The first proposal is preserved here. See [current rules](RULES.md) and [trial results](LAB.md) for what changed.
+
 **Question.** Each question you ask goes straight into opposing counsel’s hand.
 
 Two barristers cross-examine a succession of witnesses. Ask a devastating question and the rival can put it to your client next.
