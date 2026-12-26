@@ -396,6 +396,20 @@ function download() {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 30000)
 }
+
+function closeCastTip() {
+  const open = main.querySelector('.cast-label[aria-expanded="true"]')
+  open?.setAttribute('aria-expanded', 'false')
+  return open
+}
+// Mobile Safari can skip click events on the noninteractive parts of the board.
+document.addEventListener('pointerdown', (event) => {
+  if (event.target instanceof Element && !event.target.closest('.timing')) closeCastTip()
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' || event.key === 'Tab') closeCastTip()
+})
+
 document.addEventListener('click', (event) => {
   const el =
     event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button[data-op]') : null
@@ -447,6 +461,9 @@ document.addEventListener('click', (event) => {
           extraRules +
           '<h3>Practice and progress</h3><p>Practice endings let you undo. Challenges save every committed move separately. You can restart or switch cases at any time. Clearing site data removes your records.</p>',
       )
+    case 'timing':
+      if (closeCastTip() !== el) el.setAttribute('aria-expanded', 'true')
+      return
     case 'inspect':
       return modal('Returning spell', returning(n))
     case 'sky':

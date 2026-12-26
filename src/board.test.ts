@@ -44,11 +44,11 @@ test('only the current echo travels along the return arrow while the next waits 
     const spellsIn = (area: string) =>
       [...area.matchAll(/class="returning">.*?<b[^>]*>(.*?)<\/b>/gs)].map((m) => m[1])
     assert.deepEqual(spellsIn(arc!), [now])
-    assert.match(arc!, /Mirror now/)
+    assert.match(arc!, /Mirror cast/)
     assert.doesNotMatch(arc!, /Next turn/)
     assert.deepEqual(spellsIn(glass!), [next])
     assert.match(glass!, /Next turn/)
-    assert.doesNotMatch(glass!, /Mirror now/)
+    assert.doesNotMatch(glass!, /Mirror cast/)
   }
   check(board(s), 'Balance', 'Riposte')
   check(board(apply(s, 0)), 'Riposte', 'Rest')
@@ -79,14 +79,43 @@ test('death in a storm is distinct from a lethal echo', () => {
   assert.equal(instant.steps?.length, 2)
 })
 
-test('the cast arc and return tokens stop at the last turn of the duel', () => {
+test('cast labels precede their tokens and explain the order independently of spell inspection', () => {
   const s = [0, 14, 2].reduce(apply, initial(cases[0]!))
-  assert.match(board(s), /Your cast.*Echo on T5.*Mirror now.*Gamble.*Next turn.*Lance/s)
-  assert.equal(board(s).match(/class="pips" aria-hidden="true">●○/g)?.length, 2)
-  assert.match(board({ ...s, t: 8 }), /Echo on T10/)
-  assert.match(board({ ...s, t: 9 }), /No return/)
-  const last = board({ ...s, t: 10 })
-  assert.equal(last.match(/data-op="inspect"/g)?.length, 1)
-  assert.doesNotMatch(last, /Next turn|Echo on T1[12]/)
-  assert.match(last, /class="enemy mirror">.*Final turn/s)
+  const html = board(s)
+  const [incoming, outgoing] = html.split('class="outbound">')
+  assert.match(
+    incoming!,
+    /Mirror cast<.*class="ordinal"[^>]*>I<.*data-op="inspect".*class="token".*<b>Gamble<\/b>/s,
+  )
+  assert.match(
+    outgoing!,
+    /Your cast<.*class="ordinal"[^>]*>II<.*class="token choice"[^>]*>\?<.*Next turn.*Lance/s,
+  )
+  for (const [part, id, explanation] of [
+    [incoming!, 'mirror-order', /before yours/],
+    [outgoing!, 'your-order', /survive the mirror’s cast.*yours resolves next/],
+  ] as const) {
+    const label = part.match(/<button [^>]*data-op="timing"[^>]*>/)?.[0]
+    assert.ok(label)
+    assert.ok(label.includes('aria-expanded="false"'))
+    assert.ok(label.includes(`aria-controls="${id}"`))
+    assert.ok(part.includes(`class="cast-tip" id="${id}"`))
+    assert.match(part, explanation)
+  }
+  assert.equal(html.match(/class="pips" aria-hidden="true">●○/g)?.length, 2)
+})
+
+test('both casts stay visible through turn ten and only future echoes leave the glass', () => {
+  const s = [0, 14, 2].reduce(apply, initial(cases[0]!))
+  for (let t = 1; t <= 10; t++) {
+    const html = board({ ...s, t })
+    assert.match(html, /Mirror cast.*Your cast.*class="token choice"/s)
+    assert.doesNotMatch(html, /Echo on T|No return|Mirror now/)
+    assert.equal(html.match(/data-op="inspect"/g)?.length, t === 10 ? 1 : 2)
+    if (t < 10) assert.match(html, /class="enemy mirror">.*Next turn/s)
+    else {
+      assert.doesNotMatch(html, /Next turn/)
+      assert.match(html, /class="enemy mirror">.*Final turn/s)
+    }
+  }
 })

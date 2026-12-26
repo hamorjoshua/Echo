@@ -68,14 +68,28 @@ function focus(s: State) {
   )
 }
 
-function echo(k: number, label: 'Mirror now' | 'Next turn') {
+function castLabel(side: 'Mirror' | 'Your') {
+  const first = side === 'Mirror'
+  const id = first ? 'mirror-order' : 'your-order'
+  const explanation = first
+    ? 'The mirror’s cast resolves before yours.'
+    : 'If you survive the mirror’s cast, yours resolves next.'
+  return box(
+    `<button type="button" data-op="timing" class="cast-label" aria-expanded="false" aria-controls="${id}" aria-describedby="${id}">
+      ${cap(side + ' cast')} <span class="ordinal" aria-hidden="true">${first ? 'I' : 'II'}</span>
+    </button><span class="cast-tip" id="${id}">${explanation}</span>`,
+    'timing',
+  )
+}
+
+function echo(k: number, label?: 'Next turn') {
   const token = k ? sprite(k - 1) : '<i class="moon" aria-hidden="true"></i>'
   const name = spell(k)
   return button(
     'inspect',
     box(
       `<span class="token">${token}</span>` +
-        cap(label) +
+        (label ? cap(label) : '') +
         `<b${name.length > 11 ? ' class="long"' : ''}>${name}</b>`,
       'returning',
     ),
@@ -84,18 +98,19 @@ function echo(k: number, label: 'Mirror now' | 'Next turn') {
   )
 }
 
-// Only the spell resolving this turn has left the glass.
+// The two arrows run in resolution order. Your choice is still open until you tap a card or Rest.
 function reflection(s: State) {
-  const returns = s.t + 2 <= s.c.sky.length ? 'Echo on T' + (s.t + 2) : 'No return'
+  const arrow = `<svg class="flight" aria-hidden="true" viewBox="0 0 200 40" preserveAspectRatio="none">
+    <path d="M201 38Q171 0 116 0H84Q31 0 7 32" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M1 40 5 20 10 29 21 30Z" fill="currentColor"/>
+  </svg>`
+  const choice = '<span class="token choice" aria-hidden="true">?</span>'
   return box(
-    `<svg class="flight" aria-hidden="true" viewBox="0 0 160 100" preserveAspectRatio="none">
-      <path d="M0 58C21 -14 132 -14 155 52" stroke="#94eaff" fill="none" stroke-width="1.8"/>
-      <path d="m158 59-11-11 8 2 4-7Z" fill="#94eaff"/>
-      <path d="M162 72Q136 100 100 100H60Q23 100 6 72" stroke="#dea6fc" fill="none" stroke-width="1.8"/>
-      <path d="m2 66 14 8-9 1-3 8Z" fill="#e9bfff"/>
-    </svg>` +
-      box(cap('Your cast') + '<b>' + returns + '</b>', 'outbound') +
-      echo(s.queue[0], 'Mirror now'),
+    box(castLabel('Mirror') + box(arrow + echo(s.queue[0]), 'path'), 'inbound') +
+      box(
+        castLabel('Your') + box(arrow + choice + '<span class="sr">Choose a spell or Rest.</span>', 'path'),
+        'outbound',
+      ),
     'circuit',
   )
 }
@@ -115,7 +130,7 @@ function battle(s: State) {
       'vitals',
     )
   const piece = '<i class="piece" aria-hidden="true"></i>'
-  const ally = box(cap('You · Mage') + piece + vitals(0), 'ally')
+  const ally = box(cap('You<span class="sr"> · Mage</span>') + piece + vitals(0), 'ally')
   if (!live) return box(ally + focus(s) + box(cap('Mirror') + piece + vitals(1), 'enemy'), 'battle')
   const next =
     s.t < s.c.sky.length
@@ -137,7 +152,7 @@ export function board(s: State, target?: number) {
       box(
         box(
           '<i class="piece" aria-hidden="true"></i>' +
-            box('<b>You cast →</b><b>← Reflected two turns later</b>', 'exchange') +
+            box('<b>← Echo from two turns ago</b><b>Your cast →</b>', 'exchange') +
             '<i class="piece" aria-hidden="true"></i>',
           'duel',
         ) +
