@@ -51,7 +51,7 @@
   <use href="#pillar"/><use href="#pillar" transform="translate(140 0) scale(-1 1)"/>
   <g stroke="url(#edge)" stroke-width="2" stroke-linejoin="round">
     <path d="M45 9 52 3 62 7 70 1 78 7 88 3 95 9 82 8 70 17 58 8Z" fill="#74436d"/>
-    <path d="M70 1 78 11 70 22 62 11Z" fill="#c379fa"/>
+    <path d="M70 1 78 10 70 18 62 10Z" fill="#c379fa"/>
     <path d="M70 172 77 179 70 187 63 179Z" fill="#bb6efa"/>
   </g>
   <path d="m70 4 5 7h-9Zm0 171 4 4h-8Z" fill="#fff1ee"/>

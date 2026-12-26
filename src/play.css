@@ -323,7 +323,7 @@
 .mirror {
   container-type: inline-size;
   background: url('./art/looking-glass.svg') center / 100% 100% no-repeat;
-  padding-block: calc(var(--inset) + 10px) calc(var(--inset) + 7px);
+  padding-block: calc(var(--inset) + 18px) calc(var(--inset) + 9px);
   text-shadow: 0 1px 3px #0a041e;
 }
 .mirror .vitals {
@@ -393,8 +393,6 @@
   width: var(--token);
   height: var(--token);
   margin: auto;
-}
-.circuit .token {
   background: radial-gradient(circle, #482e6a, #140d35);
   border: 2px solid var(--violet);
   border-radius: 50%;
@@ -426,14 +424,10 @@
 .mirror .inspect {
   flex-grow: 1;
   margin: 0 10% 8px;
-  mix-blend-mode: screen;
-}
-.mirror .sprite {
-  width: 100%;
 }
 .mirror .returning .cap {
   color: #f2d3ff;
-  margin: 1px auto;
+  margin: 7px auto 1px;
 }
 .returning b.long {
   font-size: clamp(11px, 3.2vw, 14px);
@@ -704,7 +698,7 @@
 @media (max-height: 630px) and (max-width: 799px) {
   .battle {
     --piece: 46px;
-    --token: 32px;
+    --token: 29px;
     padding-block: 5px;
   }
   .battle .piece {
@@ -725,8 +719,12 @@
   .mirror .inspect {
     margin-bottom: 5px;
   }
-  .mirror .health {
-    margin-block: 2px;
+  .mirror .returning .cap {
+    line-height: 1;
+    margin-block: 5px 0;
+  }
+  .mirror .vitals strong {
+    line-height: 1;
   }
 }
 @media (max-height: 695px) and (max-width: 799px) {
