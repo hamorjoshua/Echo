@@ -10,11 +10,15 @@ Defeat a mirror that casts your commands two turns later. Survive its spell and 
 
 Choose a book, then cast or rest. The mirror resolves first. Ward adds mirror guard and repeating a spell grants five more guard. The queue shows the next two returns. Transmutation shifts each HP total by at most six.
 
-Read both books before using **Choose A** or **Choose B**. The two return slots show the mirror’s next casts in order. Each spell has its own picture and shows its focus cost, effect and remaining charges or cooldown.
+Compare each book’s unique spells side by side and read the shared spells once. Use **Choose A** or **Choose B** to commit. Tap a queued spell to read its effect, or **Sky** to see all ten turns. **Rest** sits beside focus and costs zero. Each continuing turn recovers one focus. A ready repeat shows the five guard it gives the mirror.
 
-Choose **Learn to play** for a worked example or **Practice** for two shorter positions with undo. **Casebook** holds 24 challenges with separate saves. Filter by **Unsolved** or **Solved** to find a case. The main button resumes your current challenge or suggests an unsolved case after a win. Committed challenge moves are final. Retrying keeps earlier wins.
+**Last turn** opens a combat log with ward, returning spell, your action and storm in resolution order. A lethal return can prevent your spell from resolving.
+
+Choose **Learn to play** for a worked example or **Practice** for two shorter positions with undo. **Casebook** holds 24 challenges with separate saves. Filter by **Unsolved** or **Solved** to find a case. The case button resumes your current challenge or suggests an unsolved case after a win. Committed challenge moves are final. Retrying keeps earlier wins.
 
 The game records progress under `echo:edition-v` in the current browser. If storage is blocked, progress lasts for the open tab. **Playtest record** exports up to 100 ended or restarted attempts as Edition V JSON, including any optional ratings. Guided and practice games stay out of the export. Nothing is sent to a server.
+
+On a first visit, **Learn to play** comes first. In portrait play, the turn counter shares the navigation bar. Browser Back can dismiss an open panel. For the mobile regression checks see [Phone checks](docs/phone-checks.md).
 
 ## Running it
 

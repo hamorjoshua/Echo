@@ -1,11 +1,22 @@
 import { start } from './frame/start.ts'
 import './style.css'
 import './theme.css'
+import './play.css'
 import { icon, label } from './icons.ts'
 import { name, id, title, unit, limit, cases, guide, goal, help, lessons, line, practice } from './content.ts'
 import { apply, type Action, type Scenario, type State } from './rules.ts'
-import { board, progress, result, reference, history, labels, extraRules } from './board.ts'
-import { box, button, between, small, cap, modal, num } from './ui.ts'
+import {
+  returning,
+  forecast,
+  board,
+  progress,
+  result,
+  reference,
+  history,
+  labels,
+  extraRules,
+} from './board.ts'
+import { box, button, between, small, cap, modal, num, bindPanels } from './ui.ts'
 import { empty, feelings, key, logRun, replay, restore, same, type Save } from './save.ts'
 
 start()
@@ -14,6 +25,7 @@ const header = document.querySelector('header')!
 const main = document.querySelector('main')!
 const footer = document.querySelector('footer')!
 const dialog = document.querySelector('dialog')!
+bindPanels(dialog)
 const notice = document.getElementById('notice')!
 let data: Save
 let warning = ''
@@ -46,7 +58,14 @@ function position(): State {
 }
 const target = () => (data.mode === 'guide' ? line[path().length] : undefined)
 const caseLabel = (i: number) => 'Case ' + num(i + 1)
-const journal = () => button('history', label('history', labels.journal), '', '', !path().length)
+const journal = () =>
+  button(
+    'history',
+    label('history', path().length > 1 ? 'Last turn' : labels.journal),
+    '',
+    '',
+    !path().length,
+  )
 const warningText = () => (warning ? box(warning, 'warning') : '')
 const caseStatus = (i: number) => {
   const r = data.records[i]!
@@ -66,14 +85,26 @@ function home() {
     start === 'Resume'
       ? progress(replay(cases[offer]!, data.records[offer]!.path))
       : limit + ' ' + unit.toLowerCase() + 's' + labels.unitSuffix
+  const teach = !data.tutorial && !solved && start === 'Play' && !data.records.some((r) => r.path.length)
   const play = button(
     'play',
-    '<span>' + action + ' ' + num(offer + 1) + '</span>' + small(currentLabel) + icon('arrow'),
+    '<span>' +
+      action +
+      ' ' +
+      num(offer + 1) +
+      '</span>' +
+      small(currentLabel + (start === 'Review' ? '' : '<br>Taps commit')) +
+      icon('arrow'),
     offer,
-    'launch primary',
+    teach ? 'launch' : 'launch primary',
   )
-  const lesson = button('guide', label('lesson', data.tutorial ? 'Replay guide' : 'Learn to play'))
-  const warmup = button('workshop', label('practice', 'Practice'))
+  const lesson = button(
+    'guide',
+    label('lesson', data.tutorial ? 'Replay guide' : 'Learn to play') + small('Guided game'),
+    '',
+    teach ? 'primary' : '',
+  )
+  const warmup = button('workshop', label('practice', 'Practice') + small('Undo freely'))
   const progressBar = box(`<i style="width:${(solved * 100) / cases.length}%"></i>`, 'score-bar')
   const book = button(
     'cases',
@@ -100,7 +131,7 @@ function home() {
     <div class="flourish" aria-hidden="true">${icon('star')}</div>
     <p>${goal}</p>
     ${warningText()}
-    <div class="actions">${play}${box(lesson + warmup, 'grid')}${book}</div>
+    <div class="actions">${teach ? box(lesson + warmup, 'grid') + play : play + box(lesson + warmup, 'grid')}${book}</div>
    </div>
  </div>`
   footer.innerHTML = box(
@@ -150,7 +181,8 @@ function chooseCase(filter: Filter = 'all') {
         })
         .join('')
       return tiles
-        ? (cases.length === 48 ? '<h3>' + (j ? 'New' : 'Original') + ' charters</h3>' : '') + box(tiles, 'tiles')
+        ? (cases.length === 48 ? '<h3>' + (j ? 'New' : 'Original') + ' charters</h3>' : '') +
+            box(tiles, 'tiles')
         : ''
     })
     .join('')
@@ -203,7 +235,8 @@ function ending(s: State) {
         : button('undo', 'Undo last move', '', 'primary')) + button('reset', 'Replay practice')
   } else {
     const next = data.records.findIndex((r) => !r.won)
-    if (win && next >= 0) buttons += button('play', 'Next unsolved · ' + num(next + 1) + '　→', next, 'primary')
+    if (win && next >= 0)
+      buttons += button('play', 'Next unsolved · ' + num(next + 1) + '　→', next, 'primary')
     buttons += button('reset', win ? 'Play again' : 'Try again', '', win ? '' : 'primary')
     feedback = small('Attempts · ' + current().attempts + '　 First round · ' + current().first)
     const run = latest()
@@ -228,7 +261,8 @@ function ending(s: State) {
   return (
     box(
       cap(
-        (data.mode === 'challenge' ? caseLabel(data.index) : name) + (win ? ' · Success' : ' · Round complete'),
+        (data.mode === 'challenge' ? caseLabel(data.index) : name) +
+          (win ? ' · Success' : ' · Round complete'),
       ) +
         '<h2>' +
         heading +
@@ -247,23 +281,22 @@ function play() {
     live = s.status === 'live',
     isGuide = data.mode === 'guide',
     warm = data.mode === 'practice'
+  const turn = live ? progress(s) : s.status === 'won' ? 'Complete' : 'Run ended'
   const tag = isGuide
     ? cap('Guided game')
     : warm
       ? button('workshop', 'Practice ' + (data.exercise + 1) + icon('down'))
       : button('cases', caseLabel(data.index) + icon('down'))
   header.innerHTML = box(
-    button('home', label('home', 'Home')) + tag + button('rules', label('book', 'Rules')),
+    button('home', label('home', 'Home')) +
+      (live ? box(tag + small(turn), 'turn-tag') : tag) +
+      button('rules', label('book', 'Rules')),
     'top',
   )
-  const turn = live ? progress(s) : s.status === 'won' ? 'Complete' : 'Run ended'
   const intro =
     live && isGuide
       ? box(
-          cap('Lesson ' + (path().length + 1) + ' of ' + lessons.length) +
-            '<p>' +
-            lessons[path().length] +
-            '</p>',
+          cap('Step ' + (path().length + 1) + '/' + lessons.length) + '<p>' + lessons[path().length] + '</p>',
           'coach',
         )
       : live && warm
@@ -276,7 +309,7 @@ function play() {
   const heading = `<div class="mast"><h1>${name}</h1>${cap(turn)}<div class="meter" aria-hidden="true">${ticks}</div></div>`
   main.innerHTML = box(
     (live ? heading : '') + warningText() + intro + (live ? board(s, target()) : ending(s)),
-    live ? 'page live' : 'page finish',
+    live ? 'page live' + (isGuide ? ' guided' : warm ? ' practice' : '') : 'page finish',
   )
   const restart = warm
     ? button('undo', label('undo', 'Undo'), '', '', path().length <= practiceCase().prefix.length)
@@ -284,7 +317,7 @@ function play() {
   footer.innerHTML = live
     ? box(journal() + restart + button('reference', label('book', labels.reference)), 'tools')
     : ''
-  notice.textContent = turn
+  notice.textContent = turn + (isGuide && live ? '. ' + lessons[path().length] : '')
 }
 function draw(up = true) {
   document.getElementById('app')!.classList.toggle('cover', data.mode === 'home')
@@ -334,7 +367,13 @@ function playtest() {
   modal(
     'Playtest record',
     '<p>The last 100 finished or restarted challenges stay in this browser. Each record includes the case, attempt, moves, result and optional reaction. Practice and guided games are excluded.</p>' +
-      button('download', 'Download ' + data.log.length + ' runs · JSON', '', 'primary full', !data.log.length) +
+      button(
+        'download',
+        'Download ' + data.log.length + ' runs · JSON',
+        '',
+        'primary full',
+        !data.log.length,
+      ) +
       data.log
         .slice()
         .reverse()
@@ -358,7 +397,8 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000)
 }
 document.addEventListener('click', (event) => {
-  const el = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button[data-op]') : null
+  const el =
+    event.target instanceof Element ? event.target.closest<HTMLButtonElement>('button[data-op]') : null
   if (!el || el.disabled) return
   if (el.dataset.op === 'filter') {
     chooseCase(el.dataset.v as Filter)
@@ -407,6 +447,10 @@ document.addEventListener('click', (event) => {
           extraRules +
           '<h3>Practice and progress</h3><p>Practice endings let you undo. Challenges save every committed move separately. You can restart or switch cases at any time. Clearing site data removes your records.</p>',
       )
+    case 'inspect':
+      return modal('Returning spell', returning(n))
+    case 'sky':
+      return modal('Ten-turn sky', forecast(position()))
     case 'reference':
       return modal(labels.reference, reference(position(), path()))
     case 'history':
