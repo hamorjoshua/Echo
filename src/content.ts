@@ -3,7 +3,7 @@ import type { Action, Scenario } from './rules.ts'
 export const id = 'echo'
 export const name = 'Echo'
 export const title = "The Mirror Grimoire"
-export const goal = "Defeat a mirror that returns your spells two turns later. Survive the storm and break the mirror."
+export const goal = "Defeat your reflection in ten turns. Every spell comes back two turns later."
 export const unit = 'Turn'
 export const limit = 10
 export const help = "<h3>Break the mirror</h3><p>Pick either book. Both can win. Start at 36 HP each and defeat the mirror by turn 10 with at least one HP left. A tie loses.</p>\n <h3>Pay before the mirror acts</h3><p>Start with three focus. Each spell has two charges. A spell used on turn 1 is ready again on turn 4. A repeat adds five mirror guard immediately, along with the current ward. Guard persists up to 15.</p>\n <h3>Read the forecast</h3><p>The mirror repeats your command from two turns ago, then you cast. If both survive, the storm hits you. Gain one focus up to five on each continuing turn. Rest costs nothing. The mirror uses no focus.</p>\n <p>Guard absorbs damage first. Immunity lasts until your next action slot. Silence cancels the next non-Rest spell, spending its charge and leaving it in the queue. Transmutation shifts each HP total toward the other’s by at most six. Only you pay the cost of Gamble. HP cannot exceed 36.</p>"

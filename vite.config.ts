@@ -7,8 +7,8 @@ export default defineConfig({
       name: 'The Mirror Grimoire',
       shortName: 'Echo',
       description: 'A spell-drafting duel against your own reflection.',
-      bar: '#066964',
-      paper: '#faf9f5',
+      bar: '#0a0c20',
+      paper: '#0d1027',
     }),
   ],
 })
