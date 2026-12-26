@@ -1,3 +1,4 @@
+import { sprite } from './icons.ts'
 import { spells } from './catalog.ts'
 import { apply, initial, legal, type State, type Scenario } from './rules.ts'
 import { between, box, cap, option, small } from './ui.ts'
@@ -30,7 +31,15 @@ function book(ids: number[]) {
   return box(
     ids
       .map((i) =>
-        box(between('<b>' + spell(i) + '</b>', cap(spells[i]![1] + ' ◆')) + small(spells[i]![2]), 'entry'),
+        box(
+          sprite(i - 1) +
+            between(
+              '<b class="' + (spell(i).length > 11 ? 'long' : '') + '">' + spell(i) + '</b>',
+              cap(spells[i]![1] + ' ◆'),
+            ) +
+            small(spells[i]![2]),
+          'entry',
+        ),
       )
       .join(''),
     'list',
@@ -51,7 +60,11 @@ function battle(s: State) {
   return box(
     side(0) +
       box(
-        cap('Focus') + '<strong>' + s.focus + '</strong>' + small('●'.repeat(s.focus) + '○'.repeat(5 - s.focus)),
+        cap('Focus') +
+          '<strong>' +
+          s.focus +
+          '</strong>' +
+          box('<i></i>'.repeat(s.focus) + '<i class="empty"></i>'.repeat(5 - s.focus), 'gems'),
         'focus',
       ) +
       side(1),
@@ -62,23 +75,33 @@ export function board(s: State, target?: number) {
   if (!s.book) {
     const books = s.c.books
       .map((ids, i) =>
-        option(
-          i,
-          '<strong>Book ' + 'AB'[i] + '</strong>' + book(ids) + cap('Choose ' + 'AB'[i] + ' →'),
-          target,
-          false,
+        box(
+          '<h3>Book ' +
+            'AB'[i] +
+            '</h3>' +
+            book(ids) +
+            option(i, 'Choose ' + 'AB'[i] + ' →', target, false, 'full primary'),
           'book',
         ),
       )
       .join('')
     return (
-      small('Both books can win. Pick six spells as a set. ◆ shows focus cost.') + sky(s) + box(books, 'grid')
+      box(sky(s) + small('Both books can win. Choose a set of six spells. ◆ shows focus cost.'), 'position') +
+      box(books, 'grid choices library')
     )
   }
   const queue = box(
-    between(cap('Mirror now'), '<b>' + spell(s.queue[0]) + '</b>') +
-      between(small('Next turn'), small(spell(s.queue[1]))) +
-      (s.events ? small('Last · Mirror ' + spell(s.events[0]) + ' / You ' + spell(s.events[1])) : ''),
+    box(
+      s.queue
+        .map((k, i) =>
+          box(
+            (k > 0 ? sprite(k - 1) : '') + cap(i ? 'Next turn' : 'Mirror now') + '<b>' + spell(k) + '</b>',
+            'returning',
+          ),
+        )
+        .join(''),
+      'grid',
+    ) + (s.events ? small('Last · Mirror ' + spell(s.events[0]) + ' / You ' + spell(s.events[1])) : ''),
     'callout',
   )
   const playable = legal(s)
@@ -97,7 +120,15 @@ export function board(s: State, target?: number) {
                 : '2 charges'
       return option(
         k,
-        between('<strong>' + spell(k) + '</strong>', cap(cost + ' ◆')) + small(effect) + cap(status),
+        sprite(k - 1) +
+          '<strong class="' +
+          (spell(k).length > 11 ? 'long' : '') +
+          '">' +
+          spell(k) +
+          '</strong>' +
+          cap(cost + ' ◆') +
+          small(effect) +
+          box(status, 'charge'),
         target,
         !playable.includes(k),
         'spell',
@@ -105,13 +136,14 @@ export function board(s: State, target?: number) {
     })
     .join('')
   return (
-    battle(s) +
-    queue +
-    sky(s) +
-    between(cap('Cast a spell'), small('Repeat adds 5 mirror guard')) +
-    box(buttons, 'grid') +
-    option(0, 'Rest · spend no focus', target, false, 'full') +
-    small('Ward goes to the mirror. Storm hits you after both casts.')
+    box(battle(s) + queue + sky(s), 'position') +
+    box(
+      between(cap('Cast a spell'), small('Repeat adds 5 mirror guard')) +
+        box(buttons, 'grid') +
+        option(0, 'Rest · spend no focus', target, false, 'full') +
+        small('Ward goes to the mirror. Storm hits you after both casts.'),
+      'choices',
+    )
   )
 }
 export function result(s: State) {

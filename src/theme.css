@@ -1,0 +1,367 @@
+@font-face {
+  font-family: 'Title';
+  src: url('./fonts/marcellus.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+:root {
+  --weight: 400;
+}
+:root {
+  color-scheme: dark;
+  --ink: #f1eeff;
+  --muted: #c4c5e1;
+  --card: #191e3c;
+  --line: #363c60;
+  --accent: #95eaff;
+  --primary: #a4eafe;
+  --on-primary: #101735;
+  --light: #e9f7ff;
+  --gold: #9deaff;
+  --sheet: 400% 500%;
+  --blend: screen;
+  --radius: 11px;
+  --tracking: 0.13em;
+  --violet: #e3afff;
+  --horizon: 31%;
+  --gap: 9px;
+}
+.cover-title h1,
+.mast h1 {
+  text-transform: uppercase;
+  text-shadow: 0 0 20px #77dfff66;
+}
+.cover-title h1 {
+  padding-left: 0.13em;
+}
+.subtitle {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+}
+.flourish {
+  color: var(--violet);
+}
+.actions .launch {
+  background: linear-gradient(108deg, #a2efff, #c4c8ff);
+  box-shadow: 0 0 25px #8acaff31;
+}
+#app:not(.cover) > main {
+  background: radial-gradient(ellipse at 50% 0, #202455, transparent 70%), var(--paper);
+}
+.battle {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  text-align: center;
+  align-items: center;
+  gap: 10px;
+}
+.ally,
+.enemy {
+  --side: var(--gold);
+  color: var(--side);
+  font-size: 12px;
+}
+.enemy {
+  --side: var(--violet);
+}
+.battle .cap {
+  color: inherit;
+}
+.battle strong {
+  font: 400 26px/1.1 var(--type);
+}
+.battle small {
+  font-size: 12px;
+}
+.health {
+  height: 6px;
+  border-radius: 6px;
+  background: #ffffff20;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.health i {
+  height: 100%;
+  display: block;
+  background: var(--side);
+  box-shadow: 0 0 12px var(--side);
+}
+.enemy .health i {
+  margin-left: auto;
+}
+.focus {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+}
+.gems {
+  display: flex;
+  gap: 5px;
+  padding: 3px;
+}
+.gems i {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 8px #80d6ff66;
+}
+.gems .empty {
+  background: transparent;
+  border: 1px solid #a3cdf0aa;
+  box-shadow: none;
+}
+.callout {
+  background: linear-gradient(120deg, #382960, #221f44);
+  border-color: #755698;
+  padding: 9px 12px;
+}
+.returning .cap {
+  display: block;
+  color: var(--violet);
+}
+.returning .sprite {
+  width: 36px;
+  float: left;
+  margin-right: 7px;
+}
+.returning + .returning {
+  border-left: 1px solid #77629e;
+  padding-left: 12px;
+}
+.returning b {
+  font: 400 17px var(--type);
+}
+.callout small {
+  font-size: 12px;
+}
+.sky {
+  display: grid;
+  grid-template-columns: auto repeat(10, 1fr);
+  align-items: center;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.sky b {
+  text-align: left;
+  padding-right: 7px;
+}
+.sky span {
+  padding: 2px;
+}
+.sky span:nth-child(-n + 11) {
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.sky span:nth-child(n + 13) {
+  color: #abcfff;
+}
+.sky span:nth-child(n + 24) {
+  color: #ffbcaa;
+}
+.sky .today {
+  background: var(--gold);
+  color: var(--bar) !important;
+  font-weight: 850;
+}
+.sky .past {
+  opacity: 0.55;
+}
+.spell,
+.entry {
+  text-align: left;
+  padding: 9px;
+  position: relative;
+}
+.spell {
+  background: radial-gradient(circle at 18% 16%, #43477c66, transparent 60%), var(--card);
+  border: 1px solid #515992;
+  box-shadow: inset 0 0 12px #b6cfff0b;
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  column-gap: 6px;
+  align-content: start;
+}
+.spell .sprite {
+  grid-row: 1/3;
+  width: 39px;
+  align-self: center;
+}
+.spell strong,
+.entry b {
+  font: 400 16px/1.25 var(--type);
+}
+.spell small {
+  font-size: 12px;
+  line-height: 1.25;
+  margin: 5px 0;
+  grid-column: 1/-1;
+}
+.spell .cap,
+.entry .cap {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.charge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  grid-column: 1/-1;
+}
+.spell:disabled .charge {
+  color: var(--violet);
+}
+.choices > .full {
+  background: #1b2044;
+  border-color: #63699d;
+}
+.book h3 {
+  margin: 3px 0 10px;
+  text-align: center;
+  color: var(--gold);
+}
+.book:last-child h3,
+.book:last-child .entry .cap {
+  color: var(--violet);
+}
+.book:last-child .primary {
+  background: var(--violet);
+}
+.book {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.book button {
+  margin-top: 10px;
+}
+.list {
+  background: #141833;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.entry:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+.entry .sprite {
+  width: 36px;
+  float: left;
+  margin-right: 7px;
+}
+.entry small {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.entry .between {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.entry {
+  display: flow-root;
+}
+@media (max-width: 420px) {
+  .book .entry .sprite {
+    width: 30px;
+  }
+  .book .entry small {
+    clear: both;
+    padding-top: 3px;
+  }
+  .book .entry b {
+    font-size: 15px;
+  }
+  .spell strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .spell {
+    grid-template-columns: 31px 1fr;
+    padding: 7px;
+  }
+  .spell .sprite,
+  .returning .sprite {
+    width: 30px;
+  }
+  .spell strong,
+  .entry b,
+  .returning b {
+    font-size: 14px;
+  }
+  .battle {
+    gap: 6px;
+  }
+  .returning + .returning {
+    padding-left: 7px;
+  }
+  .callout {
+    padding: 8px;
+  }
+}
+@media (min-width: 800px) {
+  :root {
+    --gap: 13px;
+  }
+  .spell strong {
+    font-size: 18px;
+  }
+  .spell .sprite {
+    width: 46px;
+  }
+  .spell {
+    grid-template-columns: 46px 1fr;
+    min-height: 124px;
+    padding: 12px;
+  }
+  .spell small,
+  .entry small {
+    font-size: 14px;
+  }
+  .entry {
+    min-height: 78px;
+  }
+}
+
+/* Spell names in the smallest draft columns can use the whole row. */
+.entry b,
+.spell strong,
+.returning b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 369px) {
+  .entry:has(.long) .sprite {
+    float: none;
+  }
+  .spell:has(.long) .sprite {
+    grid-row: 1;
+  }
+  .spell .long {
+    grid-area: 2/1/3/3;
+    margin-top: 4px;
+  }
+  .spell:has(.long) .cap {
+    align-self: center;
+  }
+}
+@media (min-width: 370px) and (max-width: 400px) {
+  .spell .long,
+  .book .long {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+}
+.spell small {
+  margin: 3px 0;
+}
+@media (max-width: 799px) {
+  .spell {
+    padding-block: 7px;
+  }
+  .book .entry {
+    padding: 7px;
+  }
+  .library .book .entry .sprite {
+    width: 29px;
+  }
+}
