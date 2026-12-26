@@ -12,8 +12,9 @@ Build with `npm run build` and serve the result with `npm run preview`. Test in 
 ## Game checks
 
 - Compare the two books in Case 01. Common spells appear once. Choosing a book requires its own button.
-- Pick A, then Gamble and Lance. Inspect the returning Gamble without casting. Open Sky to compare the full forecast with the compact one. Rest must remain visible beside focus.
-- Cast Riposte. Last turn should show the mirror taking your HP from 29 to 21, Riposte adding four guard, then storm spending two guard. Check that a lethal return suppresses the later stages.
+- Pick A, then Gamble and Lance. Only Gamble should appear on the return arrow. Lance should be inside the mirror. Tap each spell and check its effect without advancing the turn. Open Sky to compare the full forecast with the compact one. Rest must remain visible beside focus.
+- Cast Riposte. Lance should move onto the return arrow and Riposte should appear in the glass. Last turn should show the mirror taking your HP from 29 to 21, Riposte adding four guard, then storm spending two guard. Check that a lethal return suppresses the later stages.
+- On turn 10, check that the glass shows Final turn and only the returning spell can be inspected.
 - Check the cost of a charged repeat, a cooling spell and an unaffordable spell. The card should distinguish each state.
 
 ## Device follow-up

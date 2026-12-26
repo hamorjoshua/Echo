@@ -36,6 +36,24 @@ test('returning casts keep their names and pictures in play order', () => {
   }
 })
 
+test('only the current echo travels along the return arrow while the next waits in the glass', () => {
+  const s = [0, 6, 2, 14, 0, 19, 6].reduce(apply, initial(cases[0]!))
+  assert.equal(s.t, 7)
+  function check(html: string, now: string, next: string) {
+    const [arc, glass] = html.split('class="enemy mirror">')
+    const spellsIn = (area: string) =>
+      [...area.matchAll(/class="returning">.*?<b[^>]*>(.*?)<\/b>/gs)].map((m) => m[1])
+    assert.deepEqual(spellsIn(arc!), [now])
+    assert.match(arc!, /Mirror now/)
+    assert.doesNotMatch(arc!, /Next turn/)
+    assert.deepEqual(spellsIn(glass!), [next])
+    assert.match(glass!, /Next turn/)
+    assert.doesNotMatch(glass!, /Mirror now/)
+  }
+  check(board(s), 'Balance', 'Riposte')
+  check(board(apply(s, 0)), 'Riposte', 'Rest')
+})
+
 test('the return, guard and storm appear in resolution order, including guard consumed', () => {
   const c = cases[0]!
   const actions = [0, 14, 2, 6]
@@ -70,4 +88,5 @@ test('the cast arc and return tokens stop at the last turn of the duel', () => {
   const last = board({ ...s, t: 10 })
   assert.equal(last.match(/data-op="inspect"/g)?.length, 1)
   assert.doesNotMatch(last, /Next turn|Echo on T1[12]/)
+  assert.match(last, /class="enemy mirror">.*Final turn/s)
 })

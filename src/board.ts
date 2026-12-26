@@ -68,47 +68,43 @@ function focus(s: State) {
   )
 }
 
-// The cast crosses the upper arc. The two spaces below it run back toward the mage.
+function echo(k: number, label: 'Mirror now' | 'Next turn') {
+  const token = k ? sprite(k - 1) : '<i class="moon" aria-hidden="true"></i>'
+  const name = spell(k)
+  return button(
+    'inspect',
+    box(
+      `<span class="token">${token}</span>` +
+        cap(label) +
+        `<b${name.length > 11 ? ' class="long"' : ''}>${name}</b>`,
+      'returning',
+    ),
+    k,
+    'inspect',
+  )
+}
+
+// Only the spell resolving this turn has left the glass.
 function reflection(s: State) {
-  const end = s.c.sky.length
-  const returns = s.t + 2 <= end ? 'Echo on T' + (s.t + 2) : 'No return'
-  const slots = s.queue
-    .map((k, i) => {
-      if (s.t + i > end) return box(cap('Ends') + '<b>T' + end + '</b>', 'beyond')
-      const token = k ? sprite(k - 1) : '<i class="moon" aria-hidden="true">☾</i>'
-      return button(
-        'inspect',
-        box(
-          `<span class="token">${token}</span>` +
-            cap(i ? 'Next turn' : 'Mirror now') +
-            '<b>' +
-            spell(k) +
-            '</b>',
-          'returning',
-        ),
-        k,
-        'inspect',
-      )
-    })
-    .join('')
+  const returns = s.t + 2 <= s.c.sky.length ? 'Echo on T' + (s.t + 2) : 'No return'
   return box(
-    `<svg class="flight" aria-hidden="true" viewBox="0 0 200 90" preserveAspectRatio="none">
-      <path d="M0 48C26 -9 164 -9 196 44" stroke="#94eaff" fill="none" stroke-width="1.6"/>
-      <path d="m187 40 12 10-2-16-3 7Z" fill="#94eaff"/>
-      <path d="M200 54Q182 85 160 85H40Q17 85 3 56" stroke="#dea6fc" fill="none" stroke-width="1.6"/>
-      <path d="m2 54 1 15 4-8 8-1ZM93 85l13-6-3 6 3 6Z" fill="#e9bfff"/>
+    `<svg class="flight" aria-hidden="true" viewBox="0 0 160 100" preserveAspectRatio="none">
+      <path d="M0 58C21 -14 132 -14 155 52" stroke="#94eaff" fill="none" stroke-width="1.8"/>
+      <path d="m158 59-11-11 8 2 4-7Z" fill="#94eaff"/>
+      <path d="M162 72Q136 100 100 100H60Q23 100 6 72" stroke="#dea6fc" fill="none" stroke-width="1.8"/>
+      <path d="m2 66 14 8-9 1-3 8Z" fill="#e9bfff"/>
     </svg>` +
       box(cap('Your cast') + '<b>' + returns + '</b>', 'outbound') +
-      box(slots, 'echoes'),
+      echo(s.queue[0], 'Mirror now'),
     'circuit',
   )
 }
 
 function battle(s: State) {
-  const side = (i: number) =>
+  const live = s.status === 'live'
+  const vitals = (i: 0 | 1) =>
     box(
-      cap(i ? 'Mirror' : 'You · Mage') +
-        '<i class="piece" aria-hidden="true"></i>' +
+      (live && i === 1 ? cap('Mirror') + ' ' : '') +
         '<strong>' +
         s.hp[i] +
         '</strong> HP' +
@@ -116,9 +112,16 @@ function battle(s: State) {
         small('Guard ' + s.guard[i]) +
         (s.mute[i] ? small('Silenced') : '') +
         (s.immune[i] ? small('Immune') : ''),
-      i ? 'enemy' : 'ally',
+      'vitals',
     )
-  return box(side(0) + (s.status === 'live' ? reflection(s) : focus(s)) + side(1), 'battle')
+  const piece = '<i class="piece" aria-hidden="true"></i>'
+  const ally = box(cap('You · Mage') + piece + vitals(0), 'ally')
+  if (!live) return box(ally + focus(s) + box(cap('Mirror') + piece + vitals(1), 'enemy'), 'battle')
+  const next =
+    s.t < s.c.sky.length
+      ? echo(s.queue[1], 'Next turn')
+      : box('<i aria-hidden="true">✦</i>' + cap('Final turn'), 'beyond')
+  return box(ally + reflection(s) + box(next + vitals(1), 'enemy mirror'), 'battle arena')
 }
 export function board(s: State, target?: number) {
   if (!s.book) {
