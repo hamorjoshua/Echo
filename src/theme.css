@@ -112,30 +112,6 @@
   border: 1px solid #a3cdf0aa;
   box-shadow: none;
 }
-.callout {
-  background: linear-gradient(120deg, #382960, #221f44);
-  border-color: #755698;
-  padding: 9px 12px;
-}
-.returning .cap {
-  display: block;
-  color: var(--violet);
-}
-.returning .sprite {
-  width: 36px;
-  float: left;
-  margin-right: 7px;
-}
-.returning + .returning {
-  border-left: 1px solid #77629e;
-  padding-left: 12px;
-}
-.returning b {
-  font: 400 17px var(--type);
-}
-.callout small {
-  font-size: 12px;
-}
 .sky {
   display: grid;
   grid-template-columns: auto repeat(10, 1fr);
@@ -169,72 +145,16 @@
 .sky .past {
   opacity: 0.55;
 }
-.spell,
 .entry {
   text-align: left;
   padding: 9px;
-  position: relative;
 }
-.spell {
-  background: radial-gradient(circle at 18% 16%, #43477c66, transparent 60%), var(--card);
-  border: 1px solid #515992;
-  box-shadow: inset 0 0 12px #b6cfff0b;
-  display: grid;
-  grid-template-columns: 39px 1fr;
-  column-gap: 6px;
-  align-content: start;
-}
-.spell .sprite {
-  grid-row: 1/3;
-  width: 39px;
-  align-self: center;
-}
-.spell strong,
 .entry b {
   font: 400 16px/1.25 var(--type);
 }
-.spell small {
-  font-size: 12px;
-  line-height: 1.25;
-  margin: 5px 0;
-  grid-column: 1/-1;
-}
-.spell .cap,
 .entry .cap {
   font-size: 12px;
   letter-spacing: 0.02em;
-}
-.charge {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--gold);
-  grid-column: 1/-1;
-}
-.spell:disabled .charge {
-  color: var(--violet);
-}
-.choices > .full {
-  background: #1b2044;
-  border-color: #63699d;
-}
-.book h3 {
-  margin: 3px 0 10px;
-  text-align: center;
-  color: var(--gold);
-}
-.book:last-child h3,
-.book:last-child .entry .cap {
-  color: var(--violet);
-}
-.book:last-child .primary {
-  background: var(--violet);
-}
-.book {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-}
-.book button {
-  margin-top: 10px;
 }
 .list {
   background: #141833;
@@ -260,108 +180,22 @@
 .entry {
   display: flow-root;
 }
-@media (max-width: 420px) {
-  .book .entry .sprite {
-    width: 30px;
-  }
-  .book .entry small {
-    clear: both;
-    padding-top: 3px;
-  }
-  .book .entry b {
-    font-size: 15px;
-  }
-  .spell strong {
-    font-size: 15px;
-  }
-}
-@media (max-width: 365px) {
-  .spell {
-    grid-template-columns: 31px 1fr;
-    padding: 7px;
-  }
-  .spell .sprite,
-  .returning .sprite {
-    width: 30px;
-  }
-  .spell strong,
-  .entry b,
-  .returning b {
-    font-size: 14px;
-  }
-  .battle {
-    gap: 6px;
-  }
-  .returning + .returning {
-    padding-left: 7px;
-  }
-  .callout {
-    padding: 8px;
-  }
-}
-@media (min-width: 800px) {
-  :root {
-    --gap: 13px;
-  }
-  .spell strong {
-    font-size: 18px;
-  }
-  .spell .sprite {
-    width: 46px;
-  }
-  .spell {
-    grid-template-columns: 46px 1fr;
-    min-height: 124px;
-    padding: 12px;
-  }
-  .spell small,
-  .entry small {
-    font-size: 14px;
-  }
-  .entry {
-    min-height: 78px;
-  }
-}
-
-/* Spell names in the smallest draft columns can use the whole row. */
-.entry b,
-.spell strong,
-.returning b {
+.entry b {
   overflow-wrap: anywhere;
 }
 @media (max-width: 369px) {
   .entry:has(.long) .sprite {
     float: none;
   }
-  .spell:has(.long) .sprite {
-    grid-row: 1;
-  }
-  .spell .long {
-    grid-area: 2/1/3/3;
-    margin-top: 4px;
-  }
-  .spell:has(.long) .cap {
-    align-self: center;
-  }
 }
-@media (min-width: 370px) and (max-width: 400px) {
-  .spell .long,
-  .book .long {
+@media (min-width: 800px) {
+  :root {
+    --gap: 13px;
+  }
+  .entry {
+    min-height: 78px;
+  }
+  .entry small {
     font-size: 14px;
-    letter-spacing: -0.02em;
-  }
-}
-.spell small {
-  margin: 3px 0;
-}
-@media (max-width: 799px) {
-  .spell {
-    padding-block: 7px;
-  }
-  .book .entry {
-    padding: 7px;
-  }
-  .library .book .entry .sprite {
-    width: 29px;
   }
 }

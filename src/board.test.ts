@@ -60,3 +60,14 @@ test('death in a storm is distinct from a lethal echo', () => {
   assert.match(result(instant).reason, /before your action/)
   assert.equal(instant.steps?.length, 2)
 })
+
+test('the cast arc and return tokens stop at the last turn of the duel', () => {
+  const s = [0, 14, 2].reduce(apply, initial(cases[0]!))
+  assert.match(board(s), /Your cast.*Echo on T5.*Mirror now.*Gamble.*Next turn.*Lance/s)
+  assert.equal(board(s).match(/class="pips" aria-hidden="true">●○/g)?.length, 2)
+  assert.match(board({ ...s, t: 8 }), /Echo on T10/)
+  assert.match(board({ ...s, t: 9 }), /No return/)
+  const last = board({ ...s, t: 10 })
+  assert.equal(last.match(/data-op="inspect"/g)?.length, 1)
+  assert.doesNotMatch(last, /Next turn|Echo on T1[12]/)
+})
