@@ -8,6 +8,10 @@ Defeat a mirror that casts your commands two turns later. Survive its spell and 
 
 ## Playing
 
+Follow the top arc from the mage’s hat to the mirror to see when your next spell will return. The two tokens below travel back toward the hat. The nearest one resolves first. Tap either token to inspect it. A crescent means Rest. Once a cast would return after turn ten, the arc reads **No return**.
+
+The diamond in the corner of each spell card gives its focus cost. Each filled dot is one remaining charge.
+
 Choose a book, then cast or rest. The mirror resolves first. Ward adds mirror guard and repeating a spell grants five more guard. The queue shows the next two returns. Transmutation shifts each HP total by at most six.
 
 Compare each book’s unique spells side by side and read the shared spells once. Use **Choose A** or **Choose B** to commit. Tap a queued spell to read its effect, or **Sky** to see all ten turns. **Rest** sits beside focus and costs zero. Each continuing turn recovers one focus. A ready repeat shows the five guard it gives the mirror.
