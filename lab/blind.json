@@ -1,0 +1,341 @@
+{
+  "tag": "blind",
+  "variant": "brief",
+  "level": "22",
+  "block": 41,
+  "n": 10,
+  "switchAt": 0,
+  "omit": -1,
+  "games": 420,
+  "wdl": [
+    200,
+    21,
+    199
+  ],
+  "points": 50.1,
+  "ci": 4.8,
+  "first": [
+    183,
+    21,
+    216
+  ],
+  "byPair": [
+    {
+      "name": "Clerks + Advocates",
+      "wdl": [
+        85,
+        9,
+        46
+      ]
+    },
+    {
+      "name": "Clerks + Skeptics",
+      "wdl": [
+        49,
+        11,
+        80
+      ]
+    },
+    {
+      "name": "Clerks + Patrons",
+      "wdl": [
+        54,
+        5,
+        81
+      ]
+    },
+    {
+      "name": "Advocates + Skeptics",
+      "wdl": [
+        67,
+        7,
+        66
+      ]
+    },
+    {
+      "name": "Advocates + Patrons",
+      "wdl": [
+        88,
+        5,
+        47
+      ]
+    },
+    {
+      "name": "Skeptics + Patrons",
+      "wdl": [
+        56,
+        5,
+        79
+      ]
+    }
+  ],
+  "rounds": 4.79,
+  "actionsPerGame": 48.55,
+  "decisions": 30.15,
+  "changes": 0.58,
+  "trailing": 370,
+  "comebacks": 74,
+  "dry": 0,
+  "late": 9444,
+  "returns": 5662,
+  "immediate": 2019,
+  "actions": {
+    "rest": 4886,
+    "piece": 10277,
+    "file": 545,
+    "release": 4684
+  },
+  "stats": {
+    "offers": 10277,
+    "noImmediateReturn": 3708
+  },
+  "usage": [
+    {
+      "name": "Read Back",
+      "uses": {
+        "fresh neutral": 83,
+        "returned neutral": 45,
+        "returned hostile": 16,
+        "fresh hostile": 52,
+        "fresh friendly": 7
+      },
+      "offered": 419,
+      "wins": 155,
+      "sets": 350
+    },
+    {
+      "name": "Enter the Record",
+      "uses": {
+        "fresh hostile": 231,
+        "returned hostile": 127
+      },
+      "offered": 1327,
+      "wins": 145,
+      "sets": 326
+    },
+    {
+      "name": "Footnote",
+      "uses": {
+        "fresh hostile": 186,
+        "returned hostile": 414,
+        "fresh neutral": 133,
+        "returned neutral": 281,
+        "fresh friendly": 21,
+        "returned friendly": 43
+      },
+      "offered": 3434,
+      "wins": 159,
+      "sets": 358
+    },
+    {
+      "name": "Summation",
+      "uses": {
+        "fresh neutral": 47,
+        "fresh hostile": 14,
+        "returned neutral": 6,
+        "returned hostile": 2
+      },
+      "offered": 322,
+      "wins": 143,
+      "sets": 324
+    },
+    {
+      "name": "Seal the File",
+      "uses": {
+        "fresh friendly": 8,
+        "fresh neutral": 91,
+        "fresh hostile": 39,
+        "returned hostile": 11,
+        "returned neutral": 22,
+        "returned friendly": 3
+      },
+      "offered": 424,
+      "wins": 150,
+      "sets": 322
+    },
+    {
+      "name": "Leading Question",
+      "uses": {
+        "fresh hostile": 125,
+        "returned neutral": 187,
+        "returned friendly": 39,
+        "returned hostile": 254,
+        "fresh neutral": 130,
+        "fresh friendly": 17
+      },
+      "offered": 2457,
+      "wins": 178,
+      "sets": 302
+    },
+    {
+      "name": "Recantation",
+      "uses": {
+        "fresh hostile": 339,
+        "returned hostile": 411
+      },
+      "offered": 2088,
+      "wins": 210,
+      "sets": 362
+    },
+    {
+      "name": "Press the Point",
+      "uses": {
+        "fresh friendly": 16,
+        "returned friendly": 34,
+        "returned neutral": 315,
+        "fresh hostile": 279,
+        "returned hostile": 590,
+        "fresh neutral": 92
+      },
+      "offered": 2481,
+      "wins": 209,
+      "sets": 360
+    },
+    {
+      "name": "Clarify",
+      "uses": {
+        "fresh friendly": 76,
+        "returned friendly": 16
+      },
+      "offered": 1101,
+      "wins": 178,
+      "sets": 328
+    },
+    {
+      "name": "Concession",
+      "uses": {
+        "fresh hostile": 258,
+        "returned hostile": 625,
+        "returned neutral": 229,
+        "fresh neutral": 61,
+        "fresh friendly": 12,
+        "returned friendly": 39
+      },
+      "offered": 2780,
+      "wins": 185,
+      "sets": 328
+    },
+    {
+      "name": "Objection",
+      "uses": {
+        "fresh hostile": 200,
+        "returned hostile": 91,
+        "fresh neutral": 13,
+        "returned neutral": 11
+      },
+      "offered": 1663,
+      "wins": 141,
+      "sets": 350
+    },
+    {
+      "name": "Impeach",
+      "uses": {
+        "fresh hostile": 220,
+        "returned hostile": 200,
+        "fresh neutral": 49,
+        "returned neutral": 53,
+        "returned friendly": 6,
+        "fresh friendly": 3
+      },
+      "offered": 1943,
+      "wins": 140,
+      "sets": 354
+    },
+    {
+      "name": "Contradiction",
+      "uses": {
+        "fresh neutral": 135,
+        "fresh hostile": 42,
+        "returned friendly": 18,
+        "returned neutral": 52,
+        "fresh friendly": 32,
+        "returned hostile": 12
+      },
+      "offered": 442,
+      "wins": 147,
+      "sets": 342
+    },
+    {
+      "name": "Strike Out",
+      "uses": {
+        "fresh hostile": 239,
+        "returned hostile": 197,
+        "fresh friendly": 2
+      },
+      "offered": 1730,
+      "wins": 145,
+      "sets": 336
+    },
+    {
+      "name": "Crossfire",
+      "uses": {
+        "fresh hostile": 137,
+        "fresh neutral": 65,
+        "returned hostile": 182,
+        "returned neutral": 86,
+        "fresh friendly": 14,
+        "returned friendly": 17
+      },
+      "offered": 2028,
+      "wins": 115,
+      "sets": 298
+    },
+    {
+      "name": "Rehabilitate",
+      "uses": {
+        "fresh friendly": 152,
+        "returned friendly": 70,
+        "fresh neutral": 1
+      },
+      "offered": 1967,
+      "wins": 161,
+      "sets": 346
+    },
+    {
+      "name": "Character",
+      "uses": {
+        "fresh neutral": 192,
+        "fresh friendly": 80,
+        "returned friendly": 173,
+        "returned neutral": 145
+      },
+      "offered": 1727,
+      "wins": 171,
+      "sets": 344
+    },
+    {
+      "name": "Under Oath",
+      "uses": {
+        "fresh friendly": 208,
+        "returned friendly": 160
+      },
+      "offered": 1156,
+      "wins": 153,
+      "sets": 336
+    },
+    {
+      "name": "Endorse",
+      "uses": {
+        "fresh neutral": 277,
+        "returned neutral": 210
+      },
+      "offered": 1006,
+      "wins": 155,
+      "sets": 346
+    },
+    {
+      "name": "Reassure",
+      "uses": {
+        "fresh neutral": 86,
+        "returned hostile": 140,
+        "fresh hostile": 137,
+        "fresh friendly": 14,
+        "returned neutral": 116,
+        "returned friendly": 14
+      },
+      "offered": 1640,
+      "wins": 152,
+      "sets": 308
+    }
+  ]
+}

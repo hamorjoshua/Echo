@@ -1,0 +1,102 @@
+Seed 1000000 · Clerks / Advocates vs Advocates / Clerks
+A / B hands are shown for audit. * means public.
+   Pike 0 (1−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 0–0 | Enter the Record, Recantation  /  Read Back, Leading Question
+R1  A [5] Rest
+   Pike 0 (1−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 0–0 | Enter the Record, Recantation  /  Read Back, Leading Question
+R1  B [5] Leading Question · Ash
+   Pike 0 (1−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 0–0 | Enter the Record, Recantation, Leading Question*  /  Read Back
+R1  A [5] Recantation · Reed
+   Pike 0 (1−0, 0 ex) / Reed 1 (2−0, 0 ex) / Ash 0 (4−0, 0 ex) | 0–0 | Enter the Record, Leading Question*  /  Read Back, Recantation*
+R1  B [4] Recantation · Reed
+   Pike 0 (1−0, 0 ex) / Reed -1 (1−0, 0 ex) / Ash 0 (4−0, 0 ex) | 0–0 | Enter the Record, Leading Question*, Recantation*  /  Read Back
+R1  A [2] Leading Question · Ash
+   Pike 0 (1−0, 0 ex) / Reed -1 (1−0, 0 ex) / Ash 1 (4−0, 0 ex) | 0–0 | Enter the Record, Recantation*  /  Read Back, Leading Question*
+R1  B [1] Rest
+   Pike 0 (1−0, 0 ex) / Reed -1 (1−0, 0 ex) / Ash 1 (4−0, 0 ex) | 0–0 | Enter the Record, Recantation*  /  Read Back, Leading Question*
+R1  A [1] Rest
+   Pike 0 (4−0, 0 ex) / Reed -1 (4−0, 0 ex) / Ash 1 (3−0, 0 ex) | 4–1 | Enter the Record, Recantation*, Read Back, Leading Question  /  Read Back, Leading Question*, Clarify, Seal the File
+R2  B [5] Leading Question · Pike
+   Pike -1 (4−0, 0 ex) / Reed -1 (4−0, 0 ex) / Ash 1 (3−0, 0 ex) | 4–1 | Enter the Record, Recantation*, Read Back, Leading Question, Leading Question*  /  Read Back, Clarify, Seal the File
+R2  A [5] Recantation · Pike
+   Pike 1 (3−0, 0 ex) / Reed -1 (4−0, 0 ex) / Ash 1 (3−0, 0 ex) | 4–1 | Enter the Record, Read Back, Leading Question, Leading Question*  /  Read Back, Clarify, Seal the File, Recantation*
+R2  B [4] Recantation · Ash
+   Pike 1 (3−0, 0 ex) / Reed -1 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 4–1 | Enter the Record, Read Back, Leading Question, Leading Question*, Recantation*  /  Read Back, Clarify, Seal the File
+R2  A [2] Leading Question · Reed
+   Pike 1 (3−0, 0 ex) / Reed 0 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 4–1 | Enter the Record, Read Back, Leading Question*, Recantation*  /  Read Back, Clarify, Seal the File, Leading Question*
+R2  B [1] Leading Question · Reed
+   Pike 1 (3−0, 0 ex) / Reed -1 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 4–1 | Enter the Record, Read Back, Leading Question*, Recantation*, Leading Question*  /  Read Back, Clarify, Seal the File
+R2  A [1] Leading Question · Reed
+   Pike 1 (3−0, 0 ex) / Reed 0 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 4–1 | Enter the Record, Read Back, Recantation*, Leading Question*  /  Read Back, Clarify, Seal the File, Leading Question*
+R2  B [0] Rest
+   Pike 1 (3−0, 0 ex) / Reed 0 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 4–1 | Enter the Record, Read Back, Recantation*, Leading Question*  /  Read Back, Clarify, Seal the File, Leading Question*
+R2  A [0] Rest
+   Pike 1 (3−0, 0 ex) / Reed 0 (4−0, 0 ex) / Ash -1 (2−0, 0 ex) | 7–3 | Enter the Record, Read Back, Recantation*, Leading Question*  /  Read Back, Clarify, Seal the File, Leading Question*
+R2  A [0] Release Enter the Record
+R2  A [0] Release Read Back
+R2  B [0] Release Seal the File
+R2  B [0] Release Clarify
+   Pike 0 (4−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 7–3 | Recantation*, Leading Question*, Press the Point, Concession  /  Read Back, Leading Question*, Summation, Seal the File
+R3  A [4] Leading Question · Pike
+   Pike 1 (4−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 7–3 | Recantation*, Press the Point, Concession  /  Read Back, Leading Question*, Summation, Seal the File, Leading Question*
+R3  B [4] Leading Question · Pike
+   Pike 0 (4−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 7–3 | Recantation*, Press the Point, Concession, Leading Question*  /  Read Back, Summation, Seal the File, Leading Question*
+R3  A [3] Leading Question · Pike
+   Pike 1 (4−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (4−0, 0 ex) | 7–3 | Recantation*, Press the Point, Concession  /  Read Back, Summation, Seal the File, Leading Question*, Leading Question*
+R3  B [3] Leading Question · Ash
+   Pike 1 (4−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 7–3 | Recantation*, Press the Point, Concession, Leading Question*  /  Read Back, Summation, Seal the File, Leading Question*
+R3  A [2] Press the Point · Reed
+   Pike 1 (4−0, 0 ex) / Reed 1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 7–3 | Recantation*, Concession, Leading Question*  /  Read Back, Summation, Seal the File, Leading Question*, Press the Point*
+R3  B [2] Press the Point · Pike
+   Pike -1 (4−0, 0 ex) / Reed 1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 7–3 | Recantation*, Concession, Leading Question*, Press the Point*  /  Read Back, Summation, Seal the File, Leading Question*
+R3  A [0] Rest
+   Pike -1 (4−0, 0 ex) / Reed 1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 7–3 | Recantation*, Concession, Leading Question*, Press the Point*  /  Read Back, Summation, Seal the File, Leading Question*
+R3  B [0] Rest
+   Pike -1 (4−0, 0 ex) / Reed 1 (3−0, 0 ex) / Ash 0 (4−0, 0 ex) | 10–7 | Recantation*, Concession, Leading Question*, Press the Point*  /  Read Back, Summation, Seal the File, Leading Question*
+R3  A [0] Release Concession
+R3  A [0] Release Leading Question
+R3  B [0] Release Seal the File
+R3  B [0] Release Summation
+   Pike 1 (4−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash -1 (3−0, 0 ex) | 10–7 | Recantation*, Press the Point*, Leading Question, Footnote  /  Read Back, Leading Question*, Clarify, Concession
+R4  B [5] Concession · Pike
+   Pike -1 (3−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash -1 (3−0, 0 ex) | 10–7 | Recantation*, Press the Point*, Leading Question, Footnote, Concession*  /  Read Back, Leading Question*, Clarify
+R4  A [5] Concession · Pike
+   Pike 1 (2−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash -1 (3−0, 0 ex) | 10–7 | Recantation*, Press the Point*, Leading Question, Footnote  /  Read Back, Leading Question*, Clarify, Concession*
+R4  B [4] Leading Question · Reed
+   Pike 1 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash -1 (3−0, 0 ex) | 10–7 | Recantation*, Press the Point*, Leading Question, Footnote, Leading Question*  /  Read Back, Clarify, Concession*
+R4  A [4] Recantation · Reed
+   Pike 1 (2−0, 0 ex) / Reed 1 (2−0, 0 ex) / Ash -1 (3−0, 0 ex) | 10–7 | Press the Point*, Leading Question, Footnote, Leading Question*  /  Read Back, Clarify, Concession*, Recantation*
+R4  B [3] Clarify · Ash
+   Pike 1 (2−0, 0 ex) / Reed 1 (2−0, 0 ex) / Ash -2 (3−0, 0 ex) | 10–7 | Press the Point*, Leading Question, Footnote, Leading Question*, Clarify*  /  Read Back, Concession*, Recantation*
+R4  A [1] Rest
+   Pike 1 (2−0, 0 ex) / Reed 1 (2−0, 0 ex) / Ash -2 (3−0, 0 ex) | 10–7 | Press the Point*, Leading Question, Footnote, Leading Question*, Clarify*  /  Read Back, Concession*, Recantation*
+R4  B [2] Rest
+   Pike 1 (2−0, 0 ex) / Reed 1 (2−0, 0 ex) / Ash -2 (3−0, 0 ex) | 14–10 | Press the Point*, Leading Question, Footnote, Leading Question*, Clarify*  /  Read Back, Concession*, Recantation*
+R4  A [1] Release Clarify
+R4  A [1] Release Press the Point
+R4  A [1] Release Leading Question
+R4  B [2] Release Read Back
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Leading Question*, Seal the File, Read Back  /  Concession*, Recantation*, Recantation, Footnote
+R5  A [5] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back  /  Concession*, Recantation*, Recantation, Footnote, Leading Question*
+R5  B [5] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back, Leading Question*  /  Concession*, Recantation*, Recantation, Footnote
+R5  A [4] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back  /  Concession*, Recantation*, Recantation, Footnote, Leading Question*
+R5  B [4] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back, Leading Question*  /  Concession*, Recantation*, Recantation, Footnote
+R5  A [3] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back  /  Concession*, Recantation*, Recantation, Footnote, Leading Question*
+R5  B [3] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back, Leading Question*  /  Concession*, Recantation*, Recantation, Footnote
+R5  A [2] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed 0 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back  /  Concession*, Recantation*, Recantation, Footnote, Leading Question*
+R5  B [2] Leading Question · Reed
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 0 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Footnote, Seal the File, Read Back, Leading Question*  /  Concession*, Recantation*, Recantation, Footnote
+R5  A [1] Footnote · Reed
+   Pike 0 (2−0, 0 ex) / Reed 0 (3−0, 1 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Seal the File, Read Back, Leading Question*  /  Concession*, Recantation*, Recantation, Footnote, Footnote*
+R5  B [1] Footnote · Reed
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 2 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Seal the File, Read Back, Leading Question*, Footnote*  /  Concession*, Recantation*, Recantation, Footnote*
+R5  A [0] Rest
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 2 ex) / Ash 1 (1−0, 0 ex) | 14–10 | Seal the File, Read Back, Leading Question*, Footnote*  /  Concession*, Recantation*, Recantation, Footnote*
+R5  B [0] Rest
+   Pike 0 (2−0, 0 ex) / Reed -1 (3−0, 2 ex) / Ash 1 (1−0, 0 ex) | 15–13 | Seal the File, Read Back, Leading Question*, Footnote*  /  Concession*, Recantation*, Recantation, Footnote*
